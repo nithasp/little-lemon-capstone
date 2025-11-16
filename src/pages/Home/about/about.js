@@ -1,8 +1,8 @@
 import React from 'react';
-import './About.css';
-import aboutImage1 from '../assets/images/about/about1.webp';
-import aboutImage2 from '../assets/images/about/about2.webp';
-import aboutImage3 from '../assets/images/about/about3.webp';
+import './about.css';
+import aboutImage1 from '../../../assets/images/about/about1.webp';
+import aboutImage2 from '../../../assets/images/about/about2.webp';
+import aboutImage3 from '../../../assets/images/about/about3.webp';
 
 const About = () => {
   return (

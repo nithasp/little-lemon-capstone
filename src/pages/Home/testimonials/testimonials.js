@@ -1,9 +1,9 @@
 import React from 'react';
-import './Testimonials.css';
-import profile1 from '../assets/images/testimonial/testimonial1.jpg';
-import profile2 from '../assets/images/testimonial/testimonial2.jpg';
-import profile3 from '../assets/images/testimonial/testimonial3.jpg';
-import profile4 from '../assets/images/testimonial/testimonial4.jpg';
+import './testimonials.css';
+import profile1 from '../../../assets/images/testimonial/testimonial1.jpg';
+import profile2 from '../../../assets/images/testimonial/testimonial2.jpg';
+import profile3 from '../../../assets/images/testimonial/testimonial3.jpg';
+import profile4 from '../../../assets/images/testimonial/testimonial4.jpg';
 
 const testimonials = [
   {

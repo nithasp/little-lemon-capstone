@@ -1,8 +1,8 @@
 import React from 'react';
-import './Specials.css';
-import greekSalad from '../assets/images/greek salad.webp';
-import bruchetta from '../assets/images/bruchetta.webp';
-import lemonDessert from '../assets/images/lemon dessert.webp';
+import './specials.css';
+import greekSalad from '../../../assets/images/greek salad.webp';
+import bruchetta from '../../../assets/images/bruchetta.webp';
+import lemonDessert from '../../../assets/images/lemon dessert.webp';
 
 const menuItems = [
   {

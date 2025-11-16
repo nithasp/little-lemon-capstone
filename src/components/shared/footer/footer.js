@@ -1,6 +1,6 @@
 import React from 'react';
-import './Footer.css';
-import logo from '../assets/images/little-lemon-logo.svg';
+import './footer.css';
+import logo from '../../../assets/images/little-lemon-logo.svg';
 
 const Footer = () => {
   return (

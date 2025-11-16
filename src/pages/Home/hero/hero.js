@@ -1,6 +1,6 @@
 import React from 'react';
-import './Hero.css';
-import heroImage from '../assets/images/hero-image.webp';
+import './hero.css';
+import heroImage from '../../../assets/images/hero-image.webp';
 
 const Hero = () => {
   return (
