@@ -1,8 +1,11 @@
-import React from 'react';
-import BookingForm from './BookingForm/BookingForm';
+import React, { useReducer } from 'react';
+import BookingForm, { initializeTimes, updateTimes } from './BookingForm/BookingForm';
 import './index.css';
 
 const BookingPage = () => {
+  // Manage availableTimes state in parent component
+  const [availableTimes, dispatch] = useReducer(updateTimes, [], initializeTimes);
+
   return (
     <main className="booking-page">
       <section className="booking-hero">
@@ -18,7 +21,10 @@ const BookingPage = () => {
           <p className="form-description">
             Fill out the form below to reserve your table. We look forward to serving you!
           </p>
-          <BookingForm />
+          <BookingForm 
+            availableTimes={availableTimes} 
+            dispatch={dispatch} 
+          />
         </div>
       </section>
     </main>

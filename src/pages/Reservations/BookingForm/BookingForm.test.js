@@ -9,11 +9,14 @@ jest.mock('../../../core/services/mockService', () => ({
 }));
 
 describe('BookingForm Component', () => {
+  const mockAvailableTimes = ['17:00', '18:00', '19:00', '20:00', '21:00', '22:00'];
+  const mockDispatch = jest.fn();
+  
   beforeEach(() => {
     // Reset mocks before each test
     jest.clearAllMocks();
     // Mock fetchAPI to return a set of times
-    fetchAPI.mockReturnValue(['17:00', '18:00', '19:00', '20:00', '21:00', '22:00']);
+    fetchAPI.mockReturnValue(mockAvailableTimes);
   });
 
   // ===========================
@@ -22,37 +25,37 @@ describe('BookingForm Component', () => {
   
   describe('Static Text Rendering', () => {
     test('Renders the "Choose date" label', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const labelElement = screen.getByText('Choose date');
       expect(labelElement).toBeInTheDocument();
     });
 
     test('Renders the "Choose time" label', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const labelElement = screen.getByText('Choose time');
       expect(labelElement).toBeInTheDocument();
     });
 
     test('Renders the "Number of guests" label', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const labelElement = screen.getByText('Number of guests');
       expect(labelElement).toBeInTheDocument();
     });
 
     test('Renders the "Occasion" label', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const labelElement = screen.getByText('Occasion');
       expect(labelElement).toBeInTheDocument();
     });
 
     test('Renders the submit button with correct text', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const buttonElement = screen.getByRole('button', { name: /make your reservation/i });
       expect(buttonElement).toBeInTheDocument();
     });
 
     test('Renders all form fields', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       
       // Check for date input
       expect(screen.getByLabelText(/choose date/i)).toBeInTheDocument();
@@ -151,7 +154,7 @@ describe('BookingForm Component', () => {
   
   describe('HTML5 Validation Attributes', () => {
     test('Date input has required attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const dateInput = screen.getByLabelText(/choose date/i);
       
       expect(dateInput).toBeRequired();
@@ -159,14 +162,14 @@ describe('BookingForm Component', () => {
     });
 
     test('Date input has type="date" attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const dateInput = screen.getByLabelText(/choose date/i);
       
       expect(dateInput).toHaveAttribute('type', 'date');
     });
 
     test('Date input has min attribute set to today', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const dateInput = screen.getByLabelText(/choose date/i);
       const today = new Date().toISOString().split('T')[0];
       
@@ -174,14 +177,14 @@ describe('BookingForm Component', () => {
     });
 
     test('Date input has correct id attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const dateInput = screen.getByLabelText(/choose date/i);
       
       expect(dateInput).toHaveAttribute('id', 'res-date');
     });
 
     test('Time select has required attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const timeSelect = screen.getByLabelText(/choose time/i);
       
       expect(timeSelect).toBeRequired();
@@ -189,14 +192,14 @@ describe('BookingForm Component', () => {
     });
 
     test('Time select has correct id attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const timeSelect = screen.getByLabelText(/choose time/i);
       
       expect(timeSelect).toHaveAttribute('id', 'res-time');
     });
 
     test('Guests input has required attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const guestsInput = screen.getByLabelText(/number of guests/i);
       
       expect(guestsInput).toBeRequired();
@@ -204,42 +207,42 @@ describe('BookingForm Component', () => {
     });
 
     test('Guests input has type="number" attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const guestsInput = screen.getByLabelText(/number of guests/i);
       
       expect(guestsInput).toHaveAttribute('type', 'number');
     });
 
     test('Guests input has min="1" attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const guestsInput = screen.getByLabelText(/number of guests/i);
       
       expect(guestsInput).toHaveAttribute('min', '1');
     });
 
     test('Guests input has max="10" attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const guestsInput = screen.getByLabelText(/number of guests/i);
       
       expect(guestsInput).toHaveAttribute('max', '10');
     });
 
     test('Guests input has placeholder attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const guestsInput = screen.getByLabelText(/number of guests/i);
       
       expect(guestsInput).toHaveAttribute('placeholder', '1');
     });
 
     test('Guests input has correct id attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const guestsInput = screen.getByLabelText(/number of guests/i);
       
       expect(guestsInput).toHaveAttribute('id', 'guests');
     });
 
     test('Occasion select has required attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const occasionSelect = screen.getByLabelText(/occasion/i);
       
       expect(occasionSelect).toBeRequired();
@@ -247,14 +250,14 @@ describe('BookingForm Component', () => {
     });
 
     test('Occasion select has correct id attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const occasionSelect = screen.getByLabelText(/occasion/i);
       
       expect(occasionSelect).toHaveAttribute('id', 'occasion');
     });
 
     test('Occasion select has correct default options', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const occasionSelect = screen.getByLabelText(/occasion/i);
       
       // Check that Birthday and Anniversary options exist
@@ -263,7 +266,7 @@ describe('BookingForm Component', () => {
     });
 
     test('Submit button has type="submit" attribute', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const submitButton = screen.getByRole('button', { name: /make your reservation/i });
       
       expect(submitButton).toHaveAttribute('type', 'submit');
@@ -276,7 +279,7 @@ describe('BookingForm Component', () => {
   
   describe('Form Validation - Valid States', () => {
     test('Valid date is accepted (today or future)', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const dateInput = screen.getByLabelText(/choose date/i);
       const today = new Date().toISOString().split('T')[0];
       
@@ -286,7 +289,7 @@ describe('BookingForm Component', () => {
     });
 
     test('Valid future date is accepted', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const dateInput = screen.getByLabelText(/choose date/i);
       const futureDate = new Date();
       futureDate.setDate(futureDate.getDate() + 7);
@@ -298,7 +301,7 @@ describe('BookingForm Component', () => {
     });
 
     test('Valid time selection is accepted', async () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       
       await waitFor(() => {
         const timeSelect = screen.getByLabelText(/choose time/i);
@@ -313,7 +316,7 @@ describe('BookingForm Component', () => {
     });
 
     test('Valid number of guests (1-10) is accepted', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const guestsInput = screen.getByLabelText(/number of guests/i);
       
       // Test minimum valid value
@@ -330,7 +333,7 @@ describe('BookingForm Component', () => {
     });
 
     test('Valid occasion selection is accepted', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const occasionSelect = screen.getByLabelText(/occasion/i);
       
       // Test Birthday
@@ -346,7 +349,7 @@ describe('BookingForm Component', () => {
       const mockOnSubmit = jest.fn();
       window.alert = jest.fn(); // Mock alert
       
-      render(<BookingForm onSubmit={mockOnSubmit} />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} onSubmit={mockOnSubmit} />);
       
       await waitFor(() => {
         const timeSelect = screen.getByLabelText(/choose time/i);
@@ -382,7 +385,7 @@ describe('BookingForm Component', () => {
 
   describe('Form Validation - Invalid States', () => {
     test('Empty time value is invalid', async () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       
       await waitFor(() => {
         const timeSelect = screen.getByLabelText(/choose time/i);
@@ -399,7 +402,7 @@ describe('BookingForm Component', () => {
     });
 
     test('Guests less than 1 violates min constraint', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const guestsInput = screen.getByLabelText(/number of guests/i);
       
       // Check that min attribute prevents invalid values
@@ -413,7 +416,7 @@ describe('BookingForm Component', () => {
     });
 
     test('Guests more than 10 violates max constraint', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const guestsInput = screen.getByLabelText(/number of guests/i);
       
       // Check that max attribute prevents invalid values
@@ -427,7 +430,7 @@ describe('BookingForm Component', () => {
     });
 
     test('Past date is invalid (before today)', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       const dateInput = screen.getByLabelText(/choose date/i);
       
       const yesterday = new Date();
@@ -443,7 +446,7 @@ describe('BookingForm Component', () => {
     test('Form with invalid data shows validation error', async () => {
       window.alert = jest.fn(); // Mock alert
       
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       
       await waitFor(() => {
         const timeSelect = screen.getByLabelText(/choose time/i);
@@ -460,7 +463,7 @@ describe('BookingForm Component', () => {
     });
 
     test('Empty required fields prevent form submission', () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       
       // All required fields should have the required attribute
       const dateInput = screen.getByLabelText(/choose date/i);
@@ -481,19 +484,19 @@ describe('BookingForm Component', () => {
   
   describe('Integration Tests', () => {
     test('Available times are populated on initial render', async () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       
       await waitFor(() => {
         const timeOptions = screen.getAllByRole('option');
         expect(timeOptions.length).toBeGreaterThan(0);
       });
       
-      // Verify fetchAPI was called
-      expect(fetchAPI).toHaveBeenCalled();
+      // Verify availableTimes are rendered
+      expect(screen.getByRole('option', { name: '17:00' })).toBeInTheDocument();
     });
 
-    test('Changing date updates available times', async () => {
-      render(<BookingForm />);
+    test('Changing date calls dispatch with new date', async () => {
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       
       await waitFor(() => {
         const timeSelect = screen.getByLabelText(/choose time/i);
@@ -506,19 +509,22 @@ describe('BookingForm Component', () => {
       const futureDateString = futureDate.toISOString().split('T')[0];
       
       // Clear previous calls
-      fetchAPI.mockClear();
+      mockDispatch.mockClear();
       
       // Change the date
       fireEvent.change(dateInput, { target: { value: futureDateString } });
       
-      // Wait for fetchAPI to be called with new date
+      // Wait for dispatch to be called with new date
       await waitFor(() => {
-        expect(fetchAPI).toHaveBeenCalled();
+        expect(mockDispatch).toHaveBeenCalledWith({
+          type: 'UPDATE_TIMES',
+          date: futureDateString
+        });
       });
     });
 
     test('Form maintains state across user interactions', async () => {
-      render(<BookingForm />);
+      render(<BookingForm availableTimes={mockAvailableTimes} dispatch={mockDispatch} />);
       
       await waitFor(() => {
         const timeSelect = screen.getByLabelText(/choose time/i);

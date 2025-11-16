@@ -2,13 +2,11 @@ import React, { useState, useReducer, useEffect } from 'react';
 import { fetchAPI } from '../../../core/services/mockService';
 import './BookingForm.css';
 
-// Initialize available times
 export const initializeTimes = () => {
   const today = new Date();
   return fetchAPI(today);
 };
 
-// Update times based on selected date
 export const updateTimes = (state, action) => {
   switch (action.type) {
     case 'UPDATE_TIMES':
@@ -18,7 +16,7 @@ export const updateTimes = (state, action) => {
   }
 };
 
-const BookingForm = ({ onSubmit }) => {
+const BookingForm = ({ availableTimes, dispatch, onSubmit }) => {
   // Get today's date in YYYY-MM-DD format
   const today = new Date().toISOString().split('T')[0];
   
@@ -27,20 +25,21 @@ const BookingForm = ({ onSubmit }) => {
   const [time, setTime] = useState('');
   const [guests, setGuests] = useState(1);
   const [occasion, setOccasion] = useState('Birthday');
-  const [availableTimes, dispatch] = useReducer(updateTimes, [], initializeTimes);
 
   // Update available times when date changes
   useEffect(() => {
-    dispatch({ type: 'UPDATE_TIMES', date });
+    if (dispatch) {
+      dispatch({ type: 'UPDATE_TIMES', date });
+    }
     // Set the first available time as default if not set
-    if (availableTimes.length > 0 && !time) {
+    if (availableTimes && availableTimes.length > 0 && !time) {
       setTime(availableTimes[0]);
     }
-  }, [date]);
+  }, [date, dispatch]);
 
   // Set initial time when available times are loaded
   useEffect(() => {
-    if (availableTimes.length > 0 && !time) {
+    if (availableTimes && availableTimes.length > 0 && !time) {
       setTime(availableTimes[0]);
     }
   }, [availableTimes, time]);
@@ -51,7 +50,7 @@ const BookingForm = ({ onSubmit }) => {
   };
 
   const validateTime = (timeValue) => {
-    return timeValue !== '' && availableTimes.includes(timeValue);
+    return timeValue !== '' && availableTimes && availableTimes.includes(timeValue);
   };
 
   const validateGuests = (guestsValue) => {
@@ -112,7 +111,7 @@ const BookingForm = ({ onSubmit }) => {
           onChange={(e) => setTime(e.target.value)}
           required
         >
-          {availableTimes.length === 0 ? (
+          {!availableTimes || availableTimes.length === 0 ? (
             <option value="">No times available</option>
           ) : (
             availableTimes.map((availableTime) => (
