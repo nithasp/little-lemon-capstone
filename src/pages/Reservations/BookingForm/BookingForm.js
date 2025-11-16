@@ -1,8 +1,24 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useReducer, useEffect } from 'react';
 import { fetchAPI } from '../../../core/services/mockService';
 import './BookingForm.css';
 
-const BookingForm = () => {
+// Initialize available times
+export const initializeTimes = () => {
+  const today = new Date();
+  return fetchAPI(today);
+};
+
+// Update times based on selected date
+export const updateTimes = (state, action) => {
+  switch (action.type) {
+    case 'UPDATE_TIMES':
+      return fetchAPI(new Date(action.date));
+    default:
+      return state;
+  }
+};
+
+const BookingForm = ({ onSubmit }) => {
   // Get today's date in YYYY-MM-DD format
   const today = new Date().toISOString().split('T')[0];
   
@@ -11,22 +27,50 @@ const BookingForm = () => {
   const [time, setTime] = useState('');
   const [guests, setGuests] = useState(1);
   const [occasion, setOccasion] = useState('Birthday');
-  const [availableTimes, setAvailableTimes] = useState([]);
+  const [availableTimes, dispatch] = useReducer(updateTimes, [], initializeTimes);
 
-  // Fetch available times when date changes
+  // Update available times when date changes
   useEffect(() => {
-    const dateObj = new Date(date);
-    const times = fetchAPI(dateObj);
-    setAvailableTimes(times);
-    // Set the first available time as default
-    if (times.length > 0 && !time) {
-      setTime(times[0]);
+    dispatch({ type: 'UPDATE_TIMES', date });
+    // Set the first available time as default if not set
+    if (availableTimes.length > 0 && !time) {
+      setTime(availableTimes[0]);
     }
-  }, [date, time]);
+  }, [date]);
+
+  // Set initial time when available times are loaded
+  useEffect(() => {
+    if (availableTimes.length > 0 && !time) {
+      setTime(availableTimes[0]);
+    }
+  }, [availableTimes, time]);
+
+  // Validation functions
+  const validateDate = (dateValue) => {
+    return dateValue >= today;
+  };
+
+  const validateTime = (timeValue) => {
+    return timeValue !== '' && availableTimes.includes(timeValue);
+  };
+
+  const validateGuests = (guestsValue) => {
+    return guestsValue >= 1 && guestsValue <= 10;
+  };
+
+  const validateOccasion = (occasionValue) => {
+    return occasionValue !== '';
+  };
 
   // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
+    
+    // Validate all fields
+    if (!validateDate(date) || !validateTime(time) || !validateGuests(guests) || !validateOccasion(occasion)) {
+      alert('Please fill out all fields correctly');
+      return;
+    }
     
     const formData = {
       date,
@@ -36,7 +80,13 @@ const BookingForm = () => {
     };
     
     console.log('Reservation Data:', formData);
-    // Here you can add the submitAPI call or navigate to confirmation page
+    
+    // Call onSubmit if provided (for testing and parent components)
+    if (onSubmit) {
+      onSubmit(formData);
+    }
+    
+    // Show success message
     alert(`Reservation submitted!\nDate: ${date}\nTime: ${time}\nGuests: ${guests}\nOccasion: ${occasion}`);
   };
 
