@@ -1,5 +1,5 @@
 import React from 'react';
-import BookingForm from '../../components/BookingForm/BookingForm';
+import BookingForm from './BookingForm/BookingForm';
 import './index.css';
 
 const BookingPage = () => {

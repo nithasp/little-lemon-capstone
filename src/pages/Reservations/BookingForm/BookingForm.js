@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { fetchAPI } from '../../core/services/mockService';
+import { fetchAPI } from '../../../core/services/mockService';
 import './BookingForm.css';
 
 const BookingForm = () => {
