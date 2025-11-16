@@ -1,16 +1,119 @@
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700;800&family=Markazi+Text:wght@400;500&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700;800&family=Markazi+Text:wght@400;500&display=swap");
+
+/* Design System Variables */
+:root {
+  /* Primary Colors */
+  --primary-green: #495e57;
+  --primary-yellow: #f4ce14;
+
+  /* Secondary Colors */
+  --secondary-coral: #ee9972;
+  --secondary-peach: #fbdabb;
+  --secondary-light-gray: #edefee;
+  --secondary-dark-gray: #333333;
+
+  /* Typography */
+  --font-display: "Markazi Text", serif;
+  --font-body: "Karla", sans-serif;
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  font-family: 'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+    "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
+}
+
+/* Global Typography Styles */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+p,
+a,
+button,
+input,
+textarea {
+  font-family: var(--font-body);
+}
+
+/* App Component Styles */
+.App {
+  min-height: 100vh;
+  font-family: var(--font-body);
+}
+
+/* Typography Utility Classes */
+
+/* Display Title */
+.display-title {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 500;
+}
+
+/* Subtitle */
+.subtitle {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 400;
+}
+
+/* Lead Text */
+.lead-text {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Section Title */
+.section-title {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Card Title */
+.card-title {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* Body Text */
+.body-text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  max-width: 65ch;
+}
+
+/* Highlight Text */
+.highlight-text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
 }

@@ -20,15 +20,8 @@
 }
 
 .logo img {
-  height: 40px;
+  height: 60px;
   width: auto;
-}
-
-.logo-text {
-  font-family: 'Markazi Text', serif;
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: #495E57;
 }
 
 .nav-list {
@@ -43,12 +36,15 @@
   text-decoration: none;
   color: #333333;
   font-family: 'Karla', sans-serif;
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 500;
-  transition: color 0.3s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
 }
 
 .nav-list a:hover {
-  color: #F4CE14;
+  color: #fff;
+  background-color: #495E57;
 }
 

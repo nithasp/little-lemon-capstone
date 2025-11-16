@@ -1,6 +1,6 @@
 import React from 'react';
 import './header.css';
-import logo from '../../../assets/images/logo.svg';
+import logo from '../../../assets/images/little-lemon-logo.svg';
 
 const Header = () => {
   return (
@@ -8,7 +8,6 @@ const Header = () => {
       <div className="header-container">
         <div className="logo">
           <img src={logo} alt="Little Lemon" />
-          <span className="logo-text">LITTLE LEMON</span>
         </div>
         <nav className="nav">
           <ul className="nav-list">
