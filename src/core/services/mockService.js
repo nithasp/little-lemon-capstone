@@ -25,3 +25,5 @@ const fetchAPI = function(date) {
 const submitAPI = function(formData) {
     return true;
 };
+
+export { fetchAPI, submitAPI };

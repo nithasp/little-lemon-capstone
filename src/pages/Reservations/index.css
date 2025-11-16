@@ -1,0 +1,79 @@
+.booking-page {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.booking-hero {
+  background: linear-gradient(rgba(73, 94, 87, 0.9), rgba(73, 94, 87, 0.9)),
+              url('../../assets/images/hero-image.webp');
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  padding: 80px 20px 60px;
+  text-align: center;
+}
+
+.booking-hero-content h1 {
+  font-size: 48px;
+  margin-bottom: 16px;
+  font-family: 'Markazi Text', serif;
+  color: #f4ce14;
+}
+
+.booking-hero-content p {
+  font-size: 20px;
+  color: #ffffff;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.booking-form-section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.booking-form-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.booking-form-container h2 {
+  font-size: 36px;
+  text-align: center;
+  color: #495e57;
+  margin-bottom: 16px;
+  font-family: 'Markazi Text', serif;
+}
+
+.form-description {
+  text-align: center;
+  color: #666;
+  margin-bottom: 40px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .booking-hero-content h1 {
+    font-size: 36px;
+  }
+
+  .booking-hero-content p {
+    font-size: 18px;
+  }
+
+  .booking-form-container h2 {
+    font-size: 28px;
+  }
+
+  .form-description {
+    font-size: 16px;
+  }
+
+  .booking-form-section {
+    padding: 40px 20px;
+  }
+}
+

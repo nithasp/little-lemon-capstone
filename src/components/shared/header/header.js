@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './header.css';
 import logo from '../../../assets/images/little-lemon-logo.svg';
 
@@ -7,14 +8,16 @@ const Header = () => {
     <header className="header">
       <div className="header-container">
         <div className="logo">
-          <img src={logo} alt="Little Lemon" />
+          <Link to="/">
+            <img src={logo} alt="Little Lemon" />
+          </Link>
         </div>
         <nav className="nav">
           <ul className="nav-list">
-            <li><a href="#home">Home</a></li>
+            <li><Link to="/">Home</Link></li>
             <li><a href="#about">About</a></li>
             <li><a href="#menu">Menu</a></li>
-            <li><a href="#reservations">Reservations</a></li>
+            <li><Link to="/reservations">Reservations</Link></li>
             <li><a href="#order">Order Online</a></li>
             <li><a href="#login">Login</a></li>
           </ul>
